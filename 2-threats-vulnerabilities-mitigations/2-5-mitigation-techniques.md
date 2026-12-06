@@ -3,7 +3,7 @@ Wyjaśnij przeznaczenie technik zapobiegawczych, stosowanych do ochrony organiza
 # Segmentation
 **Segmentacja sieci** (ang. *network segmentation*) to **podział sieci na mniejsze, oddzielone od siebie części (segmenty), między którymi ruch jest kontrolowany**. Zamiast jednej płaskiej sieci, w której każde urządzenie „widzi” każde inne, tworzymy osobne strefy, np. dla komputerów pracowników, serwerów, drukarek, kamer i urządzeń IoT czy sieci gościnnej Wi-Fi.
 
-Po co to robimy? Jeśli napastnik przejmie jeden komputer, segmentacja **utrudnia mu przemieszczanie się po sieci** (ang. *lateral movement*) i dotarcie do najcenniejszych systemów. Ogranicza też skutki awarii i ułatwia monitorowanie, bo ruch między segmentami przechodzi przez punkty kontrolne.
+Celem jest ograniczenie skutków włamania: jeśli napastnik przejmie jeden komputer, segmentacja **utrudnia mu przemieszczanie się po sieci** (ang. *lateral movement*) i dotarcie do najcenniejszych systemów. Ogranicza też skutki awarii i ułatwia monitorowanie, bo ruch między segmentami przechodzi przez punkty kontrolne.
 
 Typowe sposoby segmentacji:
 - **VLAN** (ang. *Virtual Local Area Network*) – logiczny podział sieci na przełącznikach;
@@ -11,7 +11,7 @@ Typowe sposoby segmentacji:
 - **DMZ** (ang. *demilitarized zone*, inaczej *screened subnet*) – osobna strefa dla serwerów dostępnych z internetu, np. serwera WWW;
 - **mikrosegmentacja** (ang. *microsegmentation*) – bardzo drobny podział, nawet do poziomu pojedynczych maszyn wirtualnych lub aplikacji, typowy dla podejścia Zero Trust.
 
-Przykład z życia: sieć szpitala, w której urządzenia medyczne, system rejestracji pacjentów i Wi-Fi dla odwiedzających znajdują się w osobnych segmentach. Zainfekowany laptop gościa nie ma wtedy jak dotrzeć do aparatury.
+Przykład z życia: sieć szpitala, w której urządzenia medyczne, system rejestracji pacjentów i Wi-Fi dla odwiedzających znajdują się w osobnych segmentach. Zainfekowany laptop gościa nie może wtedy dotrzeć do aparatury.
 # Access control
 **Kontrola dostępu** (ang. *access control*) to **zestaw mechanizmów, które decydują, kto lub co może korzystać z danego zasobu i w jakim zakresie**. Zasobem może być plik, folder, aplikacja, serwer, segment sieci czy drzwi do serwerowni. Egzamin w tym punkcie wymienia dwa narzędzia: listy kontroli dostępu i uprawnienia.
 ## Access control list (ACL)
@@ -85,14 +85,14 @@ W praktyce oznacza to m.in.:
 # Configuration enforcement
 **Wymuszanie konfiguracji** (ang. *configuration enforcement*) to **automatyczne pilnowanie, żeby wszystkie urządzenia i systemy miały zatwierdzone, bezpieczne ustawienia, oraz przywracanie tych ustawień, gdy ktoś je zmieni**. Punktem wyjścia jest bezpieczna konfiguracja wzorcowa (ang. *secure baseline*), np. oparta na wytycznych CIS (ang. *Center for Internet Security*).
 
-Bez wymuszania konfiguracja z czasem „rozjeżdża się” ze wzorcem, bo administratorzy wprowadzają doraźne zmiany, a użytkownicy instalują dodatki. To zjawisko nazywa się ***configuration drift***.
+Bez wymuszania konfiguracja z czasem odbiega od wzorca, bo administratorzy wprowadzają doraźne zmiany, a użytkownicy instalują dodatki. To zjawisko nazywa się ***configuration drift***.
 
 Przykładowe narzędzia:
 - **zasady grupy** (ang. *Group Policy*) w domenie Windows, np. wymuszenie wygaszacza ekranu z hasłem po 5 minutach;
 - systemy zarządzania urządzeniami mobilnymi (MDM, ang. *Mobile Device Management*);
 - narzędzia do automatyzacji konfiguracji, takie jak Ansible, Puppet czy Chef.
 
-Część systemów idzie o krok dalej i **nie wpuszcza do sieci urządzeń niespełniających wymagań** (np. bez aktualnego antywirusa), dopóki nie zostaną poprawione.
+Niektóre systemy dodatkowo **nie wpuszczają do sieci urządzeń niespełniających wymagań** (np. bez aktualnego antywirusa), dopóki nie zostaną poprawione.
 # Decommissioning
 **Wycofanie z eksploatacji** (ang. *decommissioning*) to **bezpieczne zakończenie używania sprzętu, systemu lub aplikacji**. Stare serwery, komputery, dyski czy telefony wciąż zawierają dane, a zapomniane systemy, które nadal działają w sieci, nie dostają łatek i stają się łatwym celem.
 
@@ -168,11 +168,11 @@ Rozwiązania tego typu różnią się możliwościami:
 - **EDR** (ang. *Endpoint Detection and Response*) – śledzi zachowanie procesów, wykrywa podejrzane działania także nieznanych szkodników, zapisuje przebieg zdarzeń dla analityków i pozwala zdalnie reagować, np. odizolować komputer od sieci;
 - **XDR** (ang. *Extended Detection and Response*) – łączy dane z punktów końcowych z danymi z sieci, poczty i chmury.
 
-Instalacja to dopiero początek. Ochrona musi być **aktualna, włączona na wszystkich urządzeniach i zarządzana centralnie**, żeby administratorzy widzieli alarmy i mogli sprawdzić, czy żaden komputer nie wypadł spod nadzoru.
+Instalacja to dopiero początek. Ochrona musi być **aktualna, włączona na wszystkich urządzeniach i zarządzana centralnie**, żeby administratorzy widzieli alarmy i mogli sprawdzić, czy wszystkie komputery są objęte ochroną.
 ## Host-based firewall
 **Firewall hosta** (ang. *host-based firewall*) to **firewall działający na konkretnym urządzeniu, a nie na granicy sieci**, np. Zapora systemu Windows Defender czy `ufw` w systemie Linux. Kontroluje ruch wchodzący do danego komputera i wychodzący z niego.
 
-Dlaczego jest potrzebny, skoro firma ma firewall sieciowy? Bo firewall sieciowy nie widzi ruchu między komputerami w tej samej sieci i nie chroni laptopa, gdy pracownik łączy się z hotelowego Wi-Fi. Firewall hosta:
+Jest potrzebny także wtedy, gdy firma ma firewall sieciowy, ponieważ firewall sieciowy nie widzi ruchu między komputerami w tej samej sieci i nie chroni laptopa, gdy pracownik łączy się z hotelowego Wi-Fi. Firewall hosta:
 - blokuje połączenia do usług, które nie powinny być dostępne z zewnątrz;
 - utrudnia rozprzestrzenianie się szkodnika między komputerami w tej samej sieci;
 - może kontrolować ruch **dla konkretnych aplikacji**, np. pozwolić przeglądarce na łączenie się z internetem, a zablokować to nieznanemu programowi.
@@ -208,12 +208,12 @@ Dobre praktyki:
 
 Coraz więcej producentów rezygnuje z jednego hasła dla wszystkich urządzeń i nadaje każdemu egzemplarzowi unikalne hasło, wydrukowane np. na naklejce.
 ## Removal of unnecessary software
-**Usuwanie zbędnego oprogramowania** (ang. *removal of unnecessary software*) to **odinstalowanie programów, dodatków i komponentów, które nie są potrzebne do pracy**. Każdy program to dodatkowe linie kodu, a więc potencjalne podatności, które trzeba śledzić i łatać. Program, którego nie ma, nie może zostać zaatakowany.
+**Usuwanie zbędnego oprogramowania** (ang. *removal of unnecessary software*) to **odinstalowanie programów, dodatków i komponentów, które nie są potrzebne do pracy**. Każdy program to dodatkowe linie kodu, a więc potencjalne podatności, które trzeba śledzić i łatać. Usunięty program nie może zostać zaatakowany.
 
 Co warto usuwać:
 - oprogramowanie preinstalowane przez producenta komputera lub telefonu (ang. *bloatware*), np. wersje próbne i narzędzia marketingowe;
 - stare wersje programów, które zostały po aktualizacji, np. przestarzałe środowiska uruchomieniowe;
-- narzędzia instalowane „na chwilę”, np. do jednorazowej konwersji plików;
+- narzędzia instalowane doraźnie, np. do jednorazowej konwersji plików;
 - niepotrzebne role i funkcje systemu, np. serwer WWW zainstalowany domyślnie na stacji roboczej;
 - rozszerzenia przeglądarki, z których nikt nie korzysta.
 
